@@ -7,6 +7,7 @@ import CanvasView, { type CanvasHandle } from './ui/CanvasView';
 import LayerPanel from './ui/LayerPanel';
 import StrokePanel from './ui/StrokePanel';
 import CuttingView from './ui/CuttingView';
+import RepView from './ui/RepView';
 import SaveDialog from './ui/SaveDialog';
 import { compositeDocument } from './core/export/composite';
 import { buildPsdFile, estimatePsdBytes } from './core/export/psd';
@@ -34,7 +35,7 @@ export default function App() {
   const [saveBusy, setSaveBusy] = useState<string | null>(null);
   const [saveErr, setSaveErr] = useState<string | null>(null);
   const [saveNote, setSaveNote] = useState<string | null>(null);
-  const [mode, setMode] = useState<'psd' | 'cut'>('psd');
+  const [mode, setMode] = useState<'psd' | 'cut' | 'rep'>('psd');
   const [file, setFile] = useState<File | null>(null);
   const baseline = useRef<Edit | null>(null); // 복원 직후 값: 이와 달라졌을 때만 저장
   const [saveState, setSaveState] = useState<string>('');
@@ -158,6 +159,7 @@ export default function App() {
         <div className="modes">
           <button className={mode === 'psd' ? 'on' : ''} onClick={() => setMode('psd')}>PSD 편집</button>
           <button className={mode === 'cut' ? 'on' : ''} onClick={() => setMode('cut')}>컷팅</button>
+          <button className={mode === 'rep' ? 'on' : ''} onClick={() => setMode('rep')}>대표 이미지</button>
         </div>
         {mode === 'psd' && <>
         <button onClick={() => fileRef.current?.click()} disabled={busy}>PSD 열기</button>
@@ -175,7 +177,7 @@ export default function App() {
         <span className="meta">{Math.round(zoom * 100)}%</span>
         </>}
       </header>
-      {mode === 'cut' ? <CuttingView /> : <>
+      {mode === 'cut' ? <CuttingView /> : mode === 'rep' ? <RepView /> : <>
       <aside className="toolbar">
         <button title="확대" onClick={() => canvasRef.current?.zoomBy(1.25)}>＋</button>
         <button title="축소" onClick={() => canvasRef.current?.zoomBy(0.8)}>－</button>

@@ -1,22 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PRESETS } from '../core/cutting/presets';
 import { prepareOutputs, saveOne, saveZip, type Prepared } from '../core/cutting/export';
+import { loadPng } from '../core/io/loadPng';
 import type { CutSource, OutputSettings, Rect } from '../core/cutting/types';
 import { useHistory } from '../state/useHistory';
 import CutPanel from './cutting/CutPanel';
 import FitDialog from './cutting/FitDialog';
 import RegionCanvas from './cutting/RegionCanvas';
 import Thumb from './cutting/Thumb';
-
-const MAX_MEGAPIXELS = 250;
-
-async function loadPng(file: File): Promise<CutSource> {
-  if (file.type && file.type !== 'image/png') throw new Error('PNG 파일만 열 수 있습니다.');
-  // 색/알파 변환 없이 원본 해상도 그대로 디코딩한다
-  const bmp = await createImageBitmap(file, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-  if ((bmp.width * bmp.height) / 1e6 > MAX_MEGAPIXELS) { bmp.close(); throw new Error('이미지가 너무 큽니다.'); }
-  return { name: file.name, width: bmp.width, height: bmp.height, image: bmp };
-}
 
 export default function CuttingView() {
   const [presetId, setPresetId] = useState(PRESETS[0].id);
