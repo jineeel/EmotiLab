@@ -3,6 +3,7 @@ export interface LayerNode {
   name: string;
   kind: 'group' | 'layer';
   hidden: boolean;
+  clipping: boolean; // PSD에 저장된 클리핑 마스크 여부(아래 레이어에 맞춰 잘림)
   opacity: number; // 0..1
   blendMode: string; // PSD blend mode name
   left: number;

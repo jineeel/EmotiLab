@@ -30,7 +30,7 @@ export default function SaveDialog({ doc, strokeCount, busy, error, note, onPsd,
             {lossy && <><br />⚠ 마스크·텍스트·스마트 오브젝트·기존 레이어 스타일은 담기지 않고 픽셀로만 저장됩니다.</>}</span>
         </button>
         <button className="choice" disabled={!!busy} onClick={onSettings}>
-          <strong>외곽선 설정만 저장</strong>
+          <strong>편집 설정만 저장</strong>
           <span>이 브라우저에 설정만 저장합니다. 같은 PSD를 다시 열면 복원됩니다. (자동 저장도 동작 중)</span>
         </button>
         {busy && <div className="alert warn">{busy}</div>}

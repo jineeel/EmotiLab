@@ -55,7 +55,6 @@ async function convert(layer: Layer, path: string, docWarn: Set<string>): Promis
   if (!toCompositeOp(mode)) warnings.push(`혼합 모드 '${mode}' 미지원 (일반으로 표시)`);
   if (layer.mask) warnings.push('레이어 마스크 미적용');
   if (layer.vectorMask) warnings.push('벡터 마스크 미적용');
-  if (layer.clipping) warnings.push('클리핑 마스크 미적용');
   if (layer.effects) warnings.push('기존 레이어 스타일 미적용');
   if (layer.adjustment) warnings.push('조정 레이어 미적용');
   if (layer.text) warnings.push('텍스트 레이어: 저장된 픽셀로만 표시');
@@ -67,6 +66,7 @@ async function convert(layer: Layer, path: string, docWarn: Set<string>): Promis
     name: layer.name ?? '(이름 없음)',
     kind: layer.children ? 'group' : 'layer',
     hidden: !!layer.hidden,
+    clipping: !!layer.clipping,
     opacity: layer.opacity ?? 1,
     blendMode: mode,
     left, top, width: right - left, height: bottom - top,
