@@ -80,3 +80,19 @@ button:disabled { opacity: .5; cursor: default; }
 .choice code { color: #8cc4ff; }
 .alert.ok { background: #1e4a2a; color: #a8f0b8; margin: 0; }
 .dialog .alert { margin: 0; }
+
+/* 저장 전 용량 확인 창 */
+.fitdlg { width: 760px; }
+.fitbody { display: flex; gap: 12px; min-height: 0; }
+.fitlist { list-style: none; margin: 0; padding: 0; width: 230px; max-height: 420px; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
+.fitlist button { white-space: nowrap; width: 100%; display: flex; gap: 8px; align-items: baseline; text-align: left; padding: 6px 8px; }
+.fitlist button.on { border-color: #4da3ff; background: #26384d; }
+.fitcmp { flex: 1; min-width: 0; max-height: 420px; overflow: auto; }
+.fitpair { display: flex; gap: 10px; }
+.fitpair figure { margin: 0; flex: 1; min-width: 0; }
+.fitpair figcaption { font-size: 12px; color: #bbb; text-align: center; margin-top: 4px; }
+.fitpair .chk { background: repeating-conic-gradient(#555 0 25%, #444 0 50%) 0 0 / 16px 16px; line-height: 0; overflow: auto; }
+.fitpair .chk canvas { width: 100%; height: auto; display: block; }
+.fitpair.zoom { width: 1440px; }
+.fitpair.zoom .chk canvas { width: 720px; }
+.dialog .primary { background: #2f6fb5; border-color: #4da3ff; }

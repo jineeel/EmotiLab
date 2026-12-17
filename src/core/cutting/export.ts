@@ -1,22 +1,29 @@
 import JSZip from 'jszip';
 import { download } from '../io/download';
-import { fileName, renderOutput, toPng } from './render';
+import { fitPng, type Fit } from './fit';
+import { fileName, renderOutput } from './render';
 import type { CutSource, OutputSettings, Rect } from './types';
 
-export async function exportOne(src: CutSource, r: Rect, out: OutputSettings, index: number) {
-  download(await toPng(renderOutput(src, r, out)), fileName(out.prefix, index));
-}
+export interface Prepared { index: number; name: string; fit: Fit }
 
-/** 32개를 하나씩 만들어 ZIP에 넣는다(한 번에 하나만 메모리에 둠). */
-export async function exportZip(
-  src: CutSource, regions: Rect[], out: OutputSettings, onProgress: (done: number, total: number) => void,
-) {
-  const zip = new JSZip();
-  for (let i = 0; i < regions.length; i++) {
-    zip.file(fileName(out.prefix, i), await toPng(renderOutput(src, regions[i], out)));
-    onProgress(i + 1, regions.length);
+/** 저장 전에 파일마다 용량(150KB 이하)을 확인하고 필요하면 색을 줄인 결과를 만든다. 한 번에 하나씩 처리. */
+export async function prepareOutputs(
+  src: CutSource, regions: Rect[], out: OutputSettings, indices: number[], onProgress: (done: number, total: number) => void,
+): Promise<Prepared[]> {
+  const list: Prepared[] = [];
+  for (const i of indices) {
+    list.push({ index: i, name: fileName(out.prefix, i), fit: await fitPng(renderOutput(src, regions[i], out)) });
+    onProgress(list.length, indices.length);
     await new Promise((r) => setTimeout(r, 0)); // UI 갱신 틈
   }
+  return list;
+}
+
+export function saveOne(p: Prepared) { download(p.fit.blob, p.name); }
+
+export async function saveZip(list: Prepared[], prefix: string) {
+  const zip = new JSZip();
+  for (const p of list) zip.file(p.name, p.fit.blob);
   const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
-  download(blob, `${out.prefix.trim() || 'emoticon'}_${regions.length}.zip`);
+  download(blob, `${prefix.trim() || 'emoticon'}_${list.length}.zip`);
 }
