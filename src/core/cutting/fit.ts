@@ -1,7 +1,7 @@
 import { applyPalette, buildPalettes, encodeIndexedPng } from './png';
 import { toPng } from './render';
 
-/** 파일 1개당 최대 용량(바이트). 150KB = 150,000바이트 이하로 안전하게 맞춘다. */
+/** 기본 최대 용량(바이트). 프리셋마다 maxBytes 로 따로 정한다. 1KB = 1,000바이트로 안전하게 계산. */
 export const SIZE_LIMIT = 150_000;
 
 /** 화질이 좋은 순서. 색 수가 많고 디더링(색 섞기)을 쓰는 쪽이 보기에 좋다. */

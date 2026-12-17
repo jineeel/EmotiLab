@@ -14,6 +14,7 @@ export interface CutPreset {
   reference: { width: number; height: number }; // 좌표의 기준 이미지 크기
   regions: Rect[]; // 번호 순서
   output: OutputSettings;
+  maxBytes: number; // 파일 1개당 최대 용량(바이트)
 }
 
 /** 컷팅 대상. PNG 파일 외에 PSD 합성 결과(canvas) 등도 같은 형태로 연결할 수 있다. */

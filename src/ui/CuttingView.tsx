@@ -56,7 +56,7 @@ export default function CuttingView() {
   const sizeMismatch = source && (source.width !== preset.reference.width || source.height !== preset.reference.height);
   const summary = useMemo(() => `${regions.length}개 · ${out.width}×${out.height}px · 투명 PNG`, [regions.length, out.width, out.height]);
 
-  // 저장: 먼저 파일별 용량(150KB 이하)을 확인한다. 색을 줄여야 하는 파일이 있으면 저장 전에 미리보기 창을 띄운다.
+  // 저장: 먼저 파일별 용량(프리셋의 최대 용량 이하)을 확인한다. 색을 줄여야 하는 파일이 있으면 저장 전에 미리보기 창을 띄운다.
   const run = async (label: string, fn: () => Promise<void>) => {
     setError(null); setBusy(label);
     try { await fn(); } catch (e) { setError(`저장 중 오류: ${e instanceof Error ? e.message : String(e)}`); }
@@ -65,7 +65,7 @@ export default function CuttingView() {
   const finish = async (list: Prepared[], zip: boolean) => { if (zip) await saveZip(list, out.prefix); else saveOne(list[0]); };
   const startSave = (zip: boolean) => run('용량 확인 중…', async () => {
     const idx = zip ? regions.map((_, i) => i) : [selected];
-    const list = await prepareOutputs(source!, regions, out, idx, (d, t) => setBusy(`용량 확인 중… ${d}/${t}`));
+    const list = await prepareOutputs(source!, regions, out, idx, preset.maxBytes, (d, t) => setBusy(`용량 확인 중… ${d}/${t}`));
     if (list.some((p) => p.fit.reduced)) setPending({ list, zip }); else await finish(list, zip);
   });
   const confirmSave = () => { const p = pending!; setPending(null); run('저장 중…', () => finish(p.list, p.zip)); };
@@ -124,12 +124,12 @@ export default function CuttingView() {
         )}
       </aside>
 
-      {pending && <FitDialog list={pending.list} onConfirm={confirmSave} onCancel={() => setPending(null)} />}
+      {pending && <FitDialog list={pending.list} limit={preset.maxBytes} onConfirm={confirmSave} onCancel={() => setPending(null)} />}
 
       <div className="cutthumbs">
         {source
           ? regions.map((_, i) => <Thumb key={i} index={i} source={source} rect={eff(i)} out={out} selected={i === selected} onClick={setSelected} />)
-          : <span className="meta" style={{ padding: 12 }}>PNG를 열면 32개 컷팅 미리보기가 여기에 표시됩니다.</span>}
+          : <span className="meta" style={{ padding: 12 }}>PNG를 열면 컷팅 미리보기가 여기에 표시됩니다.</span>}
       </div>
     </div>
   );

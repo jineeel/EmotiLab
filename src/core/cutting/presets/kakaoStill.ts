@@ -5,9 +5,10 @@ import type { CutPreset } from '../types';
 // 칸 간격이 균등하지 않으므로 계산식이 아니라 측정 좌표를 그대로 둔다.
 export const KAKAO_STILL: CutPreset = {
   id: 'kakao-still-32',
-  name: '카카오톡 멈춰있는 이모티콘',
+  name: '카카오톡 멈춰있는 이모티콘(32개)',
   reference: { width: 7000, height: 7000 },
   output: { width: 360, height: 360, keepAspect: true, center: true, prefix: 'emoticon' },
+  maxBytes: 150_000, // 최대 150KB. 저장할 때 파일마다 확인한다
   regions: [
     { x: 536, y: 717, w: 890, h: 890 },
     { x: 1501, y: 717, w: 890, h: 890 },
