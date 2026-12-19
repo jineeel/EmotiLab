@@ -55,7 +55,7 @@ export default function CropCanvas({ source, ratio, rect, onChange }: Props) {
           <Rect x={r.x + r.w} y={r.y} width={Math.max(0, W - r.x - r.w)} height={r.h} fill={shade} listening={false} />
           <Rect
             ref={node} x={rect.x} y={rect.y} width={rect.w} height={rect.h}
-            stroke="#ffd24d" strokeWidth={2} strokeScaleEnabled={false} fill="rgba(255,255,255,0.01)" draggable
+            stroke="#ff9500" strokeWidth={2} strokeScaleEnabled={false} fill="rgba(255,255,255,0.01)" draggable
             onDragMove={(e) => setLive({ ...rect, x: rnd(e.target.x()), y: rnd(e.target.y()) })}
             onDragEnd={(e) => { setLive(null); onChange({ ...rect, x: rnd(e.target.x()), y: rnd(e.target.y()) }); }}
             onTransform={(e) => setLive(fixed(e.target as Konva.Rect))}

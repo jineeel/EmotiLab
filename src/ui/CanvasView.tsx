@@ -143,7 +143,7 @@ const CanvasView = forwardRef<CanvasHandle, Props>(function CanvasView({ doc, vi
           {selected && selected.width > 0 && (
             <Rect
               x={selected.left} y={selected.top} width={selected.width} height={selected.height}
-              stroke="#4da3ff" strokeWidth={1.5} strokeScaleEnabled={false} dash={[6, 4]}
+              stroke="#ff9500" strokeWidth={1.5} strokeScaleEnabled={false} dash={[6, 4]}
             />
           )}
         </Layer>

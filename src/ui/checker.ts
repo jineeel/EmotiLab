@@ -3,7 +3,7 @@ export function makeChecker(): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = c.height = 2;
   const g = c.getContext('2d')!;
-  g.fillStyle = '#3a3a3a'; g.fillRect(0, 0, 2, 2);
-  g.fillStyle = '#4a4a4a'; g.fillRect(0, 0, 1, 1); g.fillRect(1, 1, 1, 1);
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 2, 2);
+  g.fillStyle = '#ebe8dd'; g.fillRect(0, 0, 1, 1); g.fillRect(1, 1, 1, 1);
   return c;
 }

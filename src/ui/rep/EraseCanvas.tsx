@@ -133,7 +133,7 @@ const EraseCanvas = forwardRef<EraseHandle, Props>(function EraseCanvas({ orig, 
           {bg && <Rect width={W} height={H} fill={bg} />}
           <KImage ref={img} image={work} width={W} height={H} />
           {cursor && !moving && (
-            <Circle x={cursor.x} y={cursor.y} radius={size / 2} stroke={tool === 'erase' ? '#ff6b6b' : '#6bff9a'} strokeWidth={1.5} strokeScaleEnabled={false} />
+            <Circle x={cursor.x} y={cursor.y} radius={size / 2} stroke={tool === 'erase' ? '#ff6b6b' : '#1fa14d'} strokeWidth={1.5} strokeScaleEnabled={false} />
           )}
         </Layer>
       </Stage>

@@ -8,6 +8,7 @@ import LayerPanel from './ui/LayerPanel';
 import StrokePanel from './ui/StrokePanel';
 import CuttingView from './ui/CuttingView';
 import RepView from './ui/RepView';
+import NotesView from './ui/NotesView';
 import SaveDialog from './ui/SaveDialog';
 import { compositeDocument } from './core/export/composite';
 import { buildPsdFile, estimatePsdBytes } from './core/export/psd';
@@ -35,7 +36,14 @@ export default function App() {
   const [saveBusy, setSaveBusy] = useState<string | null>(null);
   const [saveErr, setSaveErr] = useState<string | null>(null);
   const [saveNote, setSaveNote] = useState<string | null>(null);
-  const [mode, setMode] = useState<'psd' | 'cut' | 'rep'>('psd');
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark');
+  const toggleTheme = () => setDark((d) => {
+    const n = !d;
+    document.documentElement.dataset.theme = n ? 'dark' : 'light';
+    try { localStorage.setItem('emotilab.theme', n ? 'dark' : 'light'); } catch { /* 저장 실패해도 화면은 바뀜 */ }
+    return n;
+  });
+  const [mode, setMode] = useState<'psd' | 'cut' | 'rep' | 'notes'>('psd');
   const [file, setFile] = useState<File | null>(null);
   const baseline = useRef<Edit | null>(null); // 복원 직후 값: 이와 달라졌을 때만 저장
   const [saveState, setSaveState] = useState<string>('');
@@ -160,6 +168,7 @@ export default function App() {
           <button className={mode === 'psd' ? 'on' : ''} onClick={() => setMode('psd')}>PSD 편집</button>
           <button className={mode === 'cut' ? 'on' : ''} onClick={() => setMode('cut')}>컷팅</button>
           <button className={mode === 'rep' ? 'on' : ''} onClick={() => setMode('rep')}>대표 이미지</button>
+          <button className={mode === 'notes' ? 'on' : ''} onClick={() => setMode('notes')}>작업 노트</button>
         </div>
         {mode === 'psd' && <>
         <button onClick={() => fileRef.current?.click()} disabled={busy}>PSD 열기</button>
@@ -176,8 +185,11 @@ export default function App() {
         <span className="spacer" />
         <span className="meta">{Math.round(zoom * 100)}%</span>
         </>}
+        <button className="themeswitch" role="switch" aria-checked={dark} onClick={toggleTheme} title="다크 모드 켜기/끄기" style={{ marginLeft: 'auto' }}>
+          {dark ? '다크' : '라이트'}<span className="track" />
+        </button>
       </header>
-      {mode === 'cut' ? <CuttingView /> : mode === 'rep' ? <RepView /> : <>
+      {mode === 'cut' ? <CuttingView /> : mode === 'rep' ? <RepView /> : mode === 'notes' ? <NotesView /> : <>
       <aside className="toolbar">
         <button title="확대" onClick={() => canvasRef.current?.zoomBy(1.25)}>＋</button>
         <button title="축소" onClick={() => canvasRef.current?.zoomBy(0.8)}>－</button>

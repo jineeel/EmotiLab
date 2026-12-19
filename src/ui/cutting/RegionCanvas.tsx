@@ -75,7 +75,7 @@ export default function RegionCanvas({ source, regions, selected, onSelect, onCh
             <Rect
               key={i} ref={(n) => { rects.current[i] = n; }}
               x={r.x} y={r.y} width={r.w} height={r.h}
-              stroke={i === selected ? '#ffd24d' : '#ff6b9a'} strokeWidth={i === selected ? 2 : 1.2} strokeScaleEnabled={false}
+              stroke={i === selected ? '#ff9500' : '#ff6b9a'} strokeWidth={i === selected ? 2 : 1.2} strokeScaleEnabled={false}
               fill="rgba(255,255,255,0.01)" draggable
               onMouseDown={() => onSelect(i)} onTap={() => onSelect(i)} onDragStart={() => onSelect(i)}
               onDragMove={(e) => onLive(i, { ...r, x: rnd(e.target.x()), y: rnd(e.target.y()) })}
@@ -94,7 +94,7 @@ export default function RegionCanvas({ source, regions, selected, onSelect, onCh
           ))}
           {regions.map((r, i) => (
             <Text key={'t' + i} x={r.x + 6 / s} y={r.y + 4 / s} text={String(i + 1)} fontSize={16 / s} fontStyle="bold"
-              fill={i === selected ? '#ffd24d' : '#ff6b9a'} listening={false} />
+              fill={i === selected ? '#ff9500' : '#ff6b9a'} listening={false} />
           ))}
           <Transformer ref={tr} rotateEnabled={false} flipEnabled={false} keepRatio={false} anchorSize={9}
             boundBoxFunc={(o, n) => (n.width < 6 || n.height < 6 ? o : n)} />
